@@ -24,6 +24,30 @@
           "value": "分母中的两个因子 $1-8x$ 和 $1-16x$ 刻画了随高度变化的精确计数中的两项指数贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "At height zero the top-left witness cannot exist. A one-row array has no interrow bonds. For positive heights row bonds are checked only when a next row exists, and adjacent columns stay within the strip.",
+        "correspondence": {
+          "conclusion": "The rational series with these counts as coefficients equals the product of the stated numerator and the inverse of the stated denominator.",
+          "correspondence": "The adjacent-column and consecutive-row predicates give exactly the named four bond directions. The literal filter implements the count and the top-left witness gives a zero constant coefficient.",
+          "definitions": "A height-n array is a function from Fin n × Fin 3 to Fin 8. The cardinality counts each admissible function once, with entries interpreted by their natural-number values.",
+          "hypotheses": "Require the upper-left zero, horizontal, vertical and both diagonal bonds, and the three conditional precedence rules with strict row-major rank.",
+          "reviewer": "site-review-Le5EGkfRcgiEr-MgjsVk2r-osey_ra2HWT8a6a2oJAI",
+          "scope": "The target covers every coefficient at width three. Barker’s closed form with a(1)=3 gives the same claim. The empirical recurrence recovers it when supplied with the displayed initial terms.",
+          "source_statement": "The frozen Original statement reproduces the first conjectural formula of A233163, revision 8, with the domain and positive start taken from the entry description and OFFSET."
+        },
+        "dependencies": "Target.lean uses Mathlib finite functions, finite filters, rational numbers and PowerSeries. The separately pinned TrureTuring result concerns the same proposition.",
+        "domains": "The source describes positive integer heights, three columns, and eight numerical colors. Lean indexes coefficients by natural numbers and casts each natural cardinality into the rationals.",
+        "evidence": {
+          "audit_sha256": "d5e02cde78b5d65a1726ff7825a4e3cd3578ee28738a874d90b83f6da4819520",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72012edb13265944615e3fd5452ea61ffa9b88c1c160d660f67d26d8acbc81dd"
+        },
+        "nonvacuity": "The one-row array (0,1,0) shows the filter is inhabited at positive height. The denominator has constant coefficient one, which makes its formal inverse well-defined.",
+        "preparer": "site-publication-c94611a1d9385aeca97d1709760b2cb6114ea9d0",
+        "reviewer": "site-review-Le5EGkfRcgiEr-MgjsVk2r-osey_ra2HWT8a6a2oJAI",
+        "source_sha256": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e",
+        "target_digest": "a916feed79d6ac537156041ea356e9d6a951580d0e67885543a9217ce2b93e5f"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "c94611a1d9385aeca97d1709760b2cb6114ea9d0",
         "sha256": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a916feed79d6ac537156041ea356e9d6a951580d0e67885543a9217ce2b93e5f"
     }
   }

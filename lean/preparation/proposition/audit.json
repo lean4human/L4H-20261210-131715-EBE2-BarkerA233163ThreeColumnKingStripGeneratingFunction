@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The column and color domains remain fixed at every height, and the empty domain is handled by the top-left condition.",
+      "clause": "literal-array-count",
+      "conclusion": "The cardinality counts each admissible assignment once, as in the explicit count of normalized arrays in the manuscript.",
+      "definitions": "An element of Fin n × Fin 3 → Fin 8 assigns one of the eight numerical values to each indexed cell.",
+      "dependencies": "Finset.univ enumerates the finite function space and the decidable legality predicate permits filtering it.",
+      "hypotheses": "The finite filter retains precisely the functions satisfying all conditions in A233163Legal.",
+      "nonvacuity": "At height one the assignment (0,1,0) passes the filter, so the intended count concerns a nonempty class.",
+      "quantifiers": "For every positive integer height n, the source counts all arrays with that fixed height and exactly three columns.",
+      "scope_and_credit": "The counting object is Hardin’s OEIS description at HTML line 131. Barker’s conjecture concerns this count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive height the row index exists. At height zero the existential condition is false for the empty assignment.",
+      "clause": "top-left-zero",
+      "conclusion": "The color of the upper-left cell equals zero exactly as in the entry description and manuscript assumptions.",
+      "definitions": "The row index of value zero and the column index zero designate a unique upper-left cell when the height is positive.",
+      "dependencies": "The first conjunct of A233163Legal implements this condition using membership in Fin n.",
+      "hypotheses": "The conjunct is required for every counted function, alongside the adjacency and precedence conditions.",
+      "nonvacuity": "The source lists admissible arrays starting with zero, and (0,1,0) is a one-row example.",
+      "quantifiers": "For each counted array there must be a row index of value zero whose column-zero cell has value zero.",
+      "scope_and_credit": "The top-left convention belongs to Hardin’s description at HTML line 131 and fixes the color normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column bounds avoid wraparound. A height-one strip still has its two horizontal bonds.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The two conjuncts exclude a repeated color and the complementary color 7 minus the first color.",
+      "definitions": "For j in Fin 2 the pair j.castSucc and j.succ ranges over columns (0,1) and (1,2).",
+      "dependencies": "A233163Legal applies a233163RowLegal to the three-cell slice of each row.",
+      "hypotheses": "Each horizontal pair must have unequal colors and a natural-number sum different from seven.",
+      "nonvacuity": "The horizontal pairs in the one-row example (0,1,0) have unequal entries with sum one.",
+      "quantifiers": "Every row must obey the exclusion for both horizontally consecutive column pairs.",
+      "scope_and_credit": "Hardin’s description at HTML line 131 explicitly lists horizontal adjacency among the four directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor bound i.val+1<n excludes the final row from this check. Fin 2 keeps each diagonal pair in the strip.",
+      "clause": "vertical-and-diagonal-bonds",
+      "conclusion": "Together the three groups impose all interrow edge and corner exclusions of the manuscript.",
+      "definitions": "A vertical pair uses the same column in consecutive rows. Each diagonal pair changes the column by one.",
+      "dependencies": "A233163Legal passes the row slices at i and i+1 to a233163RowBonds under the explicit successor bound.",
+      "hypotheses": "Each interrow pair must have unequal entries and its two natural-number values must sum to a number different from seven.",
+      "nonvacuity": "The two-row array with rows (0,1,0) and (2,3,2) has distinct, noncomplementary colors across every interrow bond.",
+      "quantifiers": "For every row with a successor, the predicate checks three equal-column pairs and two pairs in each diagonal direction.",
+      "scope_and_credit": "Hardin’s description at HTML line 131 calls the three directions vertical, diagonal and antidiagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has rank zero and admits no earlier witness. The last column of a row precedes column zero of the next row.",
+      "clause": "strict-row-major-order",
+      "conclusion": "A witness may occur earlier in the same row or in any earlier row, exactly as in row-major reading.",
+      "definitions": "The rank 3 times the row plus the column orders cells left to right and then by increasing row.",
+      "dependencies": "Fin 3 bounds each column by two, so the rank formula agrees with the lexicographic order of the cell indices.",
+      "hypotheses": "All three precedence predicates use the same strict rank inequality and quantify both cells within the array.",
+      "nonvacuity": "The row (0,1,2) has a same-row witness for 2. The two-row example (0,1,0) followed by (2,3,2) has an earlier-row witness for its first 2.",
+      "quantifiers": "For every cell p whose color triggers a condition, the witness q must have strictly smaller rank than p.",
+      "scope_and_credit": "Hardin’s description at HTML line 131 specifies row-major order for the labeled precedence rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no trigger value occurs, this implication is vacuous at every cell. A 7 by itself adds no condition.",
+      "clause": "earlier-one",
+      "conclusion": "An occurrence of any of the five colors follows a 1 in the fixed row-major order.",
+      "definitions": "The five disjuncts give the exact trigger set and the witness value is one.",
+      "dependencies": "The first implication in A233163Normal uses the common strict rank and is enforced at every cell by its leading universal binder.",
+      "hypotheses": "The requirement is conditional on encountering a trigger value. Absence of any trigger value is allowed.",
+      "nonvacuity": "In the row (0,1,2), the last cell triggers the implication and the middle cell witnesses it.",
+      "quantifiers": "At every cell p with value in {2,3,4,5,6}, an earlier cell of value 1 must exist.",
+      "scope_and_credit": "The trigger list is the first precedence requirement of Hardin’s source description at HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strip with no 3, 4 or 5 satisfies this implication independently of whether a 2 appears.",
+      "clause": "earlier-two",
+      "conclusion": "Every occurrence of 3, 4 or 5 must follow a 2, and the earlier 2 must itself follow a 1.",
+      "definitions": "The trigger set contains exactly the three values 3, 4 and 5, and its witness has color two.",
+      "dependencies": "The second implication in A233163Normal uses the same cell order and is conjoined with the first and third.",
+      "hypotheses": "These colors simultaneously trigger the earlier-one condition, since A233163Normal conjoins the implications.",
+      "nonvacuity": "The second row of the example (0,1,0) followed by (2,3,2) has a 3 preceded by the initial 2 of that row.",
+      "quantifiers": "At every cell p with value 3, 4 or 5, the condition asks for some strictly earlier cell of value 2.",
+      "scope_and_credit": "The trigger list is the second precedence requirement of Hardin’s source description at HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a strip contains no four, the earlier-three requirement imposes no restriction.",
+      "clause": "earlier-three",
+      "conclusion": "An occurrence of four follows a three, in addition to the earlier one and two required by the other clauses.",
+      "definitions": "The last implication singles out color four and uses the same strict row-major rank as the other clauses.",
+      "dependencies": "The third implication is part of A233163Normal, which is the last conjunct of A233163Legal.",
+      "hypotheses": "A four triggers all three witness requirements due to membership in the two larger trigger sets.",
+      "nonvacuity": "The rightmost OEIS example has a four in row four at HTML line 264 and an earlier three in row two at line 260.",
+      "quantifiers": "Each cell p of value four must have some cell q of value three at an earlier position.",
+      "scope_and_credit": "Hardin’s source description at HTML line 131 gives the earlier-three rule specifically for color four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right hand side also has zero constant coefficient from its factor X and its unit denominator.",
+      "clause": "zero-degree",
+      "conclusion": "The empty strip contributes zero to the Lean series, matching the coefficient omitted by the sum over n≥1.",
+      "definitions": "Fin 0 has no inhabitants, so the required first row cannot witness the first conjunct of A233163Legal.",
+      "dependencies": "The top-left condition flows through Finset.filter.card to the input function of PowerSeries.mk.",
+      "hypotheses": "The same top-left requirement applies to every height in the target’s count.",
+      "nonvacuity": "OEIS OFFSET 1,1 starts the sequence at height one, whose displayed count is three.",
+      "quantifiers": "Lean indexes the formal series by all natural n. The coefficient indexed by zero is included in the equality.",
+      "scope_and_credit": "The positive starting index is given by Hardin’s OFFSET at HTML lines 181–184. The manuscript makes its series convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero degree convention agrees on both sides. The coefficient of degree one on the right is three, as displayed by the source.",
+      "clause": "whole-rational-series",
+      "conclusion": "The target matches the full numerator X times (3-64X+288X²) and multiplies by the inverse of exactly the two-factor denominator.",
+      "definitions": "PowerSeries.mk assembles the rational coefficient of degree n from the natural cardinality at height n.",
+      "dependencies": "The target uses the rational formal power series ring and its inverse operation. No convergence hypothesis is needed.",
+      "hypotheses": "The denominator factors (1-8X) and (1-16X) each have constant coefficient one, so their product is invertible in the rational series ring.",
+      "nonvacuity": "The statement has definite coefficients, including the source’s initial values 3, 8 and 96 for heights one, two and three.",
+      "quantifiers": "The single power-series equality requires equal coefficients at every natural degree, including every positive array height.",
+      "scope_and_credit": "The entire identity is the first conjecture formula of Colin Barker’s dated block at HTML lines 234–236. The Lean file fixes the positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72012edb13265944615e3fd5452ea61ffa9b88c1c160d660f67d26d8acbc81dd",
+  "repository": "lean4human/L4H-20261210-131715-EBE2-BarkerA233163ThreeColumnKingStripGeneratingFunction",
+  "reviewer_operation": "site-review-Le5EGkfRcgiEr-MgjsVk2r-osey_ra2HWT8a6a2oJAI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions together specify the array dimensions, allowed entries, upper-left normalization, every king bond and both exclusions on each bond, the three strict precedence requirements, literal counting, the positive starting index and the entire rational generating function. The OEIS description and OFFSET support those definitions and the dated FORMULA block supports the equality. The degree-zero extension is forced by the frozen count and agrees with the positive-index series. The companion closed form and the empirical recurrence with the displayed initial data describe the same generating series.",
+  "source_digest": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e",
+  "target_id": "proposition"
+}

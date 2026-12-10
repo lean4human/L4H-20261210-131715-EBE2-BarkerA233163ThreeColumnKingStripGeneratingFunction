@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 3$ arrays with entries in $\\{0,1,\\ldots,7\\}$ satisfying the adjacency and order conditions below. Prove or disprove the following identity in the formal power series ring $\\mathbb{Q}[[x]]$.",
+      "id": "literal-array-count",
+      "lean_fragment": "private def a233163Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 8 => A233163Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The top-left entry is $0$. Two cells sharing an edge or a corner must have different entries whose sum is different from $7$.",
+      "id": "top-left-zero",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two cells sharing an edge or a corner must have different entries whose sum is different from $7$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "private def a233163RowLegal (c : A233163Row) : Prop :=\n  ∀ j : Fin 2, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two cells sharing an edge or a corner must have different entries whose sum is different from $7$.",
+      "id": "vertical-and-diagonal-bonds",
+      "lean_fragment": "  (∀ j, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (∀ j : Fin 2,\n      (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 7) ∧\n      (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 7))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the array left to right across each row, starting at the top row.",
+      "id": "strict-row-major-order",
+      "lean_fragment": "∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each occurrence of $2,3,4,5,6$ must have an earlier $1$,",
+      "id": "earlier-one",
+      "lean_fragment": "((A p = 2 ∨ A p = 3 ∨ A p = 4 ∨ A p = 5 ∨ A p = 6) →\n      ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each occurrence of $3,4,5$ an earlier $2$,",
+      "id": "earlier-two",
+      "lean_fragment": "((A p = 3 ∨ A p = 4 ∨ A p = 5) →\n      ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and each occurrence of $4$ an earlier $3$. Colors may be absent.",
+      "id": "earlier-three",
+      "lean_fragment": "(A p = 4 → ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count arrays satisfying these rules individually. The series has zero coefficient in degree $0$.",
+      "id": "zero-degree",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, a233163RowLegal (fun j => A (i,j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-64x+288x^2)}{(1-8x)(1-16x)}.$$",
+      "id": "whole-rational-series",
+      "lean_fragment": "(PowerSeries.mk fun n => (a233163Count n : ℚ)) =\n      X*(3-64*X+288*X^2)*((1-8*X)*(1-16*X))⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c94611a1d9385aeca97d1709760b2cb6114ea9d0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target translates the four king-move adjacency directions and three row-major precedence rules into a literal finite cardinality, then states the whole equality over rational formal power series.",
+      "credit": "R. H. Hardin entered the sequence on 5 December 2013. Colin Barker conjectured the generating function on 9 October 2018. The cited TrureTuring declaration supplies the formal proof.",
+      "motivation": "Barker’s formula specifies the number of normalized three-column arrays at every positive height through one ordinary generating series.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 3$ arrays with entries in $\\{0,1,\\ldots,7\\}$ satisfying the adjacency and order conditions below. Prove or disprove the following identity in the formal power series ring $\\mathbb{Q}[[x]]$.\n\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-64x+288x^2)}{(1-8x)(1-16x)}.$$",
+      "title": "Barker’s generating-function conjecture for Hardin’s three-column king strip (OEIS A233163)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标把四个王步相邻方向和三条行优先先行规则写成有限数组的计数条件，进而陈述有理数系数形式幂级数的完整等式。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 5 日录入数列，Colin Barker 于 2018 年 10 月 9 日提出生成函数猜想。所引 TrureTuring 声明给出形式证明。",
+      "motivation": "Barker 的普通生成函数用一条恒等式给出每个正高度的三列规范数组计数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下列相邻与次序条件、元素取自 $\\{0,1,\\ldots,7\\}$ 的 $n\\times 3$ 数组个数。请证明或否证形式幂级数环 $\\mathbb{Q}[[x]]$ 中的下列恒等式。\n\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-64x+288x^2)}{(1-8x)(1-16x)}.$$",
+      "title": "巴克关于哈丁三列王步条带的生成函数猜想（OEIS A233163）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131715-EBE2-BarkerA233163ThreeColumnKingStripGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "At height zero the top-left witness cannot exist. A one-row array has no interrow bonds. For positive heights row bonds are checked only when a next row exists, and adjacent columns stay within the strip.",
+    "correspondence": {
+      "conclusion": "The rational series with these counts as coefficients equals the product of the stated numerator and the inverse of the stated denominator.",
+      "correspondence": "The adjacent-column and consecutive-row predicates give exactly the named four bond directions. The literal filter implements the count and the top-left witness gives a zero constant coefficient.",
+      "definitions": "A height-n array is a function from Fin n × Fin 3 to Fin 8. The cardinality counts each admissible function once, with entries interpreted by their natural-number values.",
+      "hypotheses": "Require the upper-left zero, horizontal, vertical and both diagonal bonds, and the three conditional precedence rules with strict row-major rank.",
+      "reviewer": "site-review-Le5EGkfRcgiEr-MgjsVk2r-osey_ra2HWT8a6a2oJAI",
+      "scope": "The target covers every coefficient at width three. Barker’s closed form with a(1)=3 gives the same claim. The empirical recurrence recovers it when supplied with the displayed initial terms.",
+      "source_statement": "The frozen Original statement reproduces the first conjectural formula of A233163, revision 8, with the domain and positive start taken from the entry description and OFFSET."
+    },
+    "dependencies": "Target.lean uses Mathlib finite functions, finite filters, rational numbers and PowerSeries. The separately pinned TrureTuring result concerns the same proposition.",
+    "domains": "The source describes positive integer heights, three columns, and eight numerical colors. Lean indexes coefficients by natural numbers and casts each natural cardinality into the rationals.",
+    "nonvacuity": "The one-row array (0,1,0) shows the filter is inhabited at positive height. The denominator has constant coefficient one, which makes its formal inverse well-defined.",
+    "preparer": "site-publication-c94611a1d9385aeca97d1709760b2cb6114ea9d0",
+    "reviewer": "site-review-Le5EGkfRcgiEr-MgjsVk2r-osey_ra2HWT8a6a2oJAI",
+    "source_sha256": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e",
+    "target_digest": "a916feed79d6ac537156041ea356e9d6a951580d0e67885543a9217ce2b93e5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A233163, rev. 8, FORMULA, first line (“G.f.”) of Colin Barker’s 9 October 2018 conjecture block. The entry description and OFFSET specify the array count and positive starting index.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin entered the array sequence in 2013. Colin Barker proposed the whole generating function in the dated OEIS FORMULA block in 2018. The cited TrureTuring theorem establishes the power-series identity for the literal normalized count.",
+    "revision": "c94611a1d9385aeca97d1709760b2cb6114ea9d0",
+    "sha256": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e"
+  },
+  "source_digest": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e",
+  "sources": {
+    "README.md": {
+      "sha256": "881b76b787a9e378eb18b937f46180065047b93cc1a81fc075a5b73a35f7d59e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev A233163Row := Fin 3 → Fin 8\n\nprivate def a233163RowLegal (c : A233163Row) : Prop :=\n  ∀ j : Fin 2, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 7\n\nprivate def a233163RowBonds (c d : A233163Row) : Prop :=\n  (∀ j, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (∀ j : Fin 2,\n      (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 7) ∧\n      (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 7))\n\nprivate instance (c : A233163Row) : Decidable (a233163RowLegal c) := inferInstanceAs (Decidable (∀ _, _ ∧ _))\nprivate instance (c d : A233163Row) : Decidable (a233163RowBonds c d) :=\n  inferInstanceAs (Decidable ((∀ _, _ ∧ _) ∧ (∀ _, (_ ∧ _) ∧ (_ ∧ _))))\n\nprivate def A233163Normal {n : ℕ} (A : Fin n × Fin 3 → Fin 8) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4 ∨ A p = 5 ∨ A p = 6) →\n      ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 1) ∧\n    ((A p = 3 ∨ A p = 4 ∨ A p = 5) →\n      ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 2) ∧\n    (A p = 4 → ∃ q, 3*q.1.val + q.2.val < 3*p.1.val + p.2.val ∧ A q = 3)\n\nprivate def A233163Legal {n : ℕ} (A : Fin n × Fin 3 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, a233163RowLegal (fun j => A (i,j))) ∧\n  (∀ (i : Fin n) (h : i.val+1<n), a233163RowBonds (fun j => A (i,j))\n    (fun j => A (⟨i.val+1,h⟩,j))) ∧ A233163Normal A\n\nprivate instance {n : ℕ} (A : Fin n × Fin 3 → Fin 8) : Decidable (A233163Normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _) ∧ (_ → _)))\nprivate instance {n : ℕ} (A : Fin n × Fin 3 → Fin 8) : Decidable (A233163Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\n\nprivate def a233163Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 8 => A233163Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n    (PowerSeries.mk fun n => (a233163Count n : ℚ)) =\n      X*(3-64*X+288*X^2)*((1-8*X)*(1-16*X))⁻¹\n",
+    "state": "preparing",
+    "target_digest": "a916feed79d6ac537156041ea356e9d6a951580d0e67885543a9217ce2b93e5f"
+  },
+  "target_id": "proposition"
+}
